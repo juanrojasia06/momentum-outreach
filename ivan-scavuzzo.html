@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ivan Scavuzzo × MOMENTUM</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --red: #CC0000; --gold: #CC9900; --bg: #0d0d0d; --card: #161616; --border: #2a2a2a; --text: #e8e8e8; --muted: #888; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6; }
+.progress-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--border); z-index: 100; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--red), var(--gold)); transition: width 0.3s; }
+.momentum-tag { position: fixed; bottom: 16px; right: 16px; background: rgba(204,0,0,0.15); border: 1px solid rgba(204,0,0,0.3); border-radius: 20px; padding: 6px 14px; font-size: 11px; font-weight: 700; color: var(--red); letter-spacing: 1px; z-index: 100; }
+.section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 60px 24px; max-width: 680px; margin: 0 auto; position: relative; }
+.hero-eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 20px; font-weight: 600; }
+.hero-title { font-size: clamp(24px, 6vw, 40px); font-weight: 800; line-height: 1.15; margin-bottom: 32px; color: #fff; }
+.accent-red { color: var(--red); } .accent-gold { color: var(--gold); }
+.comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0; }
+.compare-box { border-radius: 12px; padding: 20px 16px; border: 1px solid; }
+.compare-box.bad { background: rgba(204,0,0,0.06); border-color: rgba(204,0,0,0.3); }
+.compare-box.good { background: rgba(204,153,0,0.06); border-color: rgba(204,153,0,0.3); }
+.compare-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+.compare-box.bad .compare-label { color: var(--red); } .compare-box.good .compare-label { color: var(--gold); }
+.compare-item { font-size: 13px; color: #bbb; padding: 6px 0; border-bottom: 1px solid var(--border); line-height: 1.4; }
+.compare-item:last-child { border-bottom: none; }
+.divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); max-width: 680px; margin: 0 auto; }
+.section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+.section-title { font-size: clamp(20px, 5vw, 32px); font-weight: 800; line-height: 1.2; margin-bottom: 28px; color: #fff; }
+.fit-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+.fit-item { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: 0 10px 10px 0; padding: 14px 16px; font-size: 14px; color: #ccc; line-height: 1.5; }
+.callout { background: rgba(204,0,0,0.08); border: 1px solid rgba(204,0,0,0.25); border-radius: 10px; padding: 16px 18px; font-size: 14px; line-height: 1.6; }
+.callout strong { color: var(--red); }
+.steps { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+.step { display: flex; gap: 16px; align-items: flex-start; }
+.step-number { width: 36px; height: 36px; background: var(--red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; flex-shrink: 0; color: #fff; }
+.step-content h4 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.step-content p { font-size: 13px; color: #999; line-height: 1.5; }
+.flow { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 14px; margin: 20px 0; }
+.flow-step { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; text-align: center; }
+.flow-icon { font-size: 20px; }
+.flow-label { font-size: 10px; color: var(--gold); font-weight: 600; line-height: 1.3; }
+.flow-arrow { color: #444; font-size: 18px; flex-shrink: 0; }
+.cta-section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 60px 24px; max-width: 680px; margin: 0 auto; }
+.cta-badge { display: inline-block; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; margin-bottom: 24px; }
+.cta-title { font-size: clamp(28px, 7vw, 48px); font-weight: 900; line-height: 1.1; color: #fff; margin-bottom: 12px; }
+.cta-subtitle { font-size: clamp(15px, 4vw, 20px); color: var(--gold); font-weight: 700; margin-bottom: 28px; }
+.cta-text { font-size: 15px; color: #aaa; line-height: 1.7; margin-bottom: 32px; }
+.cta-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px; }
+.cta-box { border-radius: 10px; padding: 16px; font-size: 13px; line-height: 1.5; }
+.cta-box.no { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: #888; }
+.cta-box.yes { background: rgba(204,0,0,0.1); border: 1px solid rgba(204,0,0,0.3); color: #ccc; }
+.cta-box-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+.cta-box.no .cta-box-label { color: #555; } .cta-box.yes .cta-box-label { color: var(--red); }
+.cta-final { background: rgba(204,0,0,0.15); border: 1px solid rgba(204,0,0,0.4); border-radius: 12px; padding: 20px 18px; text-align: center; }
+.cta-final p { font-size: 15px; color: var(--text); line-height: 1.6; }
+.cta-final strong { color: var(--gold); display: block; font-size: 17px; margin-top: 10px; }
+.scroll-hint { text-align: center; color: var(--muted); font-size: 11px; letter-spacing: 1px; margin-top: 32px; }
+@media (max-width: 480px) { .comparison { grid-template-columns: 1fr; } .cta-boxes { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+<div class="momentum-tag">MOMENTUM</div>
+
+<!-- CARD 1 -->
+<div class="section">
+  <p class="hero-eyebrow">Para Ivan Scavuzzo · Sistemas</p>
+  <h1 class="hero-title"><span class="accent-red">Ivan</span>, hablas de sistemas y resultados.<br>El sistema que ejecuta solo las ventas todavía lo estás construyendo.</h1>
+  <div class="comparison">
+    <div class="compare-box bad"><div class="compare-label">❌ Sin sistema</div><div class="compare-item">→ Conocimiento sólido, ejecución parcialmente manual</div><div class="compare-item">→ Ventas que dependen de tu presencia y energía</div><div class="compare-item">→ Leads sin proceso automático de conversión</div><div class="compare-item">→ Escalar requiere más tiempo de operación</div></div>
+    <div class="compare-box good"><div class="compare-label">✅ Con sistema</div><div class="compare-item">→ Sistema completo: estrategia + IA que ejecuta</div><div class="compare-item">→ Ventas que operan sin tu presencia constante</div><div class="compare-item">→ Cada lead tiene un proceso automático de conversión</div><div class="compare-item">→ Escalar = activar más automatización</div></div>
+  </div>
+  <p class="scroll-hint">↓ scroll</p>
+</div>
+<div class="divider"></div>
+
+<!-- CARD 2 -->
+<div class="section">
+  <p class="section-label">02 · Fit check</p>
+  <h2 class="section-title">¿Esto te suena, <span class="accent-red">Ivan</span>?</h2>
+  <div class="fit-list"><div class="fit-item">Tienes claridad en marketing y ventas pero <strong style='color:#fff'>la ejecución automática</strong> del sistema todavía tiene huecos</div><div class="fit-item">Para que tus clientes o programa tengan resultados consistentes <strong style='color:#fff'>la operación no puede depender de humanos</strong></div><div class="fit-item">Escalar lo que enseñas significa que <strong style='color:#fff'>el sistema debe operar solo</strong>, no solo existir en teoría</div><div class="fit-item">El cuello de botella está entre <strong style='color:#fff'>el lead que entra y el cierre</strong> — ahí la IA cambia todo</div></div>
+  <div class="callout"><strong>Los sistemas que funcionan de verdad son los que operan solos.</strong> La IA es la diferencia entre un proceso y una máquina.</div>
+</div>
+<div class="divider"></div>
+
+<!-- CARD 3 -->
+<div class="section">
+  <p class="section-label">03 · Cómo trabajaríamos</p>
+  <h2 class="section-title">Lo que construiríamos para <span class="accent-gold">Ivan Scavuzzo</span></h2>
+  <div class="steps"><div class="step"><div class="step-number">1</div><div class="step-content"><h4>Automatización end-to-end del proceso de ventas</h4><p>Desde que entra el lead hasta el cierre — cada paso automatizado para que el sistema opere sin fricción humana.</p></div></div><div class="step"><div class="step-number">2</div><div class="step-content"><h4>Métricas claras y proceso replicable</h4><p>Cuando la IA opera el proceso, los datos son precisos y el resultado es replicable para cada cliente o alumno.</p></div></div><div class="step"><div class="step-number">3</div><div class="step-content"><h4>Sistema que trabaja mientras tú creas</h4><p>Tú construyes contenido y estrategia. La IA opera las ventas en paralelo.</p></div></div></div>
+  <div class="flow"><div class="flow-step"><div class="flow-icon">🎯</div><div class="flow-label">Estrategia</div></div><div class="flow-arrow">›</div><div class="flow-step"><div class="flow-icon">⚡</div><div class="flow-label">IA activa</div></div><div class="flow-arrow">›</div><div class="flow-step"><div class="flow-icon">📊</div><div class="flow-label">Sistema opera</div></div><div class="flow-arrow">›</div><div class="flow-step"><div class="flow-icon">💰</div><div class="flow-label">Resultado</div></div></div>
+</div>
+<div class="divider"></div>
+
+<!-- CARD 4 -->
+<div class="cta-section">
+  <div class="cta-badge">Selección de casos</div>
+  <h2 class="cta-title">Sin costo inicial.</h2>
+  <p class="cta-subtitle">Solo evaluamos si hay fit real.</p>
+  <p class="cta-text">No trabajamos con todos. Antes de cualquier compromiso, revisamos juntos si esto tiene lógica para lo que estás construyendo.</p>
+  <div class="cta-boxes">
+    <div class="cta-box no"><div class="cta-box-label">Esto NO es</div>Nada que te obligue. Solo explorar si tiene lógica antes de cualquier acuerdo.</div>
+    <div class="cta-box yes"><div class="cta-box-label">Esto SÍ es</div>Ver si completar el sistema de <strong style="color:var(--gold)">Ivan Scavuzzo</strong> con IA hace sentido.</div>
+  </div>
+  <div class="cta-final">
+    <p>Si esto resuena, hablemos por chat sin complicaciones.</p>
+    <strong>→ Respóndeme con "tiene sentido" y lo exploramos por chat.</strong>
+  </div>
+</div>
+
+<script>
+window.addEventListener('scroll', () => {
+  const p = Math.min(100, (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100);
+  document.getElementById('prog').style.width = p + '%';
+});
+</script>
+</body>
+</html>
